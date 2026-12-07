@@ -23,7 +23,7 @@ data/samples/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !data/samples/.gitkeep
-!data/samples/swagger_signal.json
+!data/samples/*.json
 
 # Model weights
 models/*

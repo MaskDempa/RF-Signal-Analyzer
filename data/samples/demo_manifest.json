@@ -1,0 +1,71 @@
+{
+    "model": "best_model_v2.pt",
+    "dataset": "RadioML 2016.10A",
+    "source_split": "test",
+    "signals": [
+        {
+            "file": "BPSK_18dB.json",
+            "true_class": "BPSK",
+            "predicted_class": "BPSK",
+            "confidence": 0.9999517202377319,
+            "snr_db": 18,
+            "test_index": 23954
+        },
+        {
+            "file": "QPSK_18dB.json",
+            "true_class": "QPSK",
+            "predicted_class": "QPSK",
+            "confidence": 0.9985502362251282,
+            "snr_db": 18,
+            "test_index": 330
+        },
+        {
+            "file": "8PSK_18dB.json",
+            "true_class": "8PSK",
+            "predicted_class": "8PSK",
+            "confidence": 0.9864063858985901,
+            "snr_db": 18,
+            "test_index": 229
+        },
+        {
+            "file": "QAM16_18dB.json",
+            "true_class": "QAM16",
+            "predicted_class": "QAM16",
+            "confidence": 0.5504277348518372,
+            "snr_db": 18,
+            "test_index": 23689
+        },
+        {
+            "file": "QAM64_18dB.json",
+            "true_class": "QAM64",
+            "predicted_class": "QAM64",
+            "confidence": 0.6009572148323059,
+            "snr_db": 18,
+            "test_index": 17075
+        },
+        {
+            "file": "CPFSK_18dB.json",
+            "true_class": "CPFSK",
+            "predicted_class": "CPFSK",
+            "confidence": 0.999843955039978,
+            "snr_db": 18,
+            "test_index": 23958
+        },
+        {
+            "file": "GFSK_18dB.json",
+            "true_class": "GFSK",
+            "predicted_class": "GFSK",
+            "confidence": 0.9999771118164062,
+            "snr_db": 18,
+            "test_index": 13764
+        },
+        {
+            "file": "PAM4_18dB.json",
+            "true_class": "PAM4",
+            "predicted_class": "PAM4",
+            "confidence": 0.9999879598617554,
+            "snr_db": 18,
+            "test_index": 8311
+        }
+    ]
+}
