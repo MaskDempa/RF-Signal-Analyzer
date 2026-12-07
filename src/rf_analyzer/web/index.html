@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -11,173 +10,358 @@
             box-sizing: border-box;
         }
 
+        :root {
+            color-scheme: dark;
+            --bg: #0b1120;
+            --panel: #121c2e;
+            --panel-light: #18243a;
+            --border: #263650;
+            --text: #e7edf7;
+            --muted: #91a0b8;
+            --accent: #55a6ff;
+            --green: #36c98f;
+            --red: #ff6577;
+            --yellow: #e9b85c;
+        }
+
         body {
             margin: 0;
-            padding: 30px;
-            background: #10141d;
-            color: #e8edf5;
-            font-family: Arial, sans-serif;
+            padding: 28px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
         }
 
         .container {
-            max-width: 1200px;
-            margin: auto;
+            width: 100%;
+            max-width: 1250px;
+            margin: 0 auto;
         }
 
-        h1 {
-            margin-bottom: 8px;
-            color: #66b3ff;
+        header {
+            margin-bottom: 26px;
         }
 
-        .subtitle {
-            color: #929eaf;
-            margin-bottom: 30px;
+        header h1 {
+            margin: 0 0 9px;
+            font-size: 30px;
+            letter-spacing: 0.3px;
+        }
+
+        header p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.5;
         }
 
         .panel {
-            background: #1a2230;
-            border: 1px solid #2b3749;
-            border-radius: 12px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 13px;
             padding: 22px;
             margin-bottom: 20px;
         }
 
-        h2 {
+        .panel h2 {
+            margin: 0 0 17px;
             font-size: 19px;
-            margin-top: 0;
-            margin-bottom: 18px;
         }
 
-        .upload {
+        .muted {
+            color: var(--muted);
+        }
+
+        .upload-row {
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         input[type="file"] {
-            color: #cbd5e1;
+            max-width: 100%;
+            color: var(--muted);
+        }
+
+        button,
+        select {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 15px;
+            background: var(--panel-light);
+            color: var(--text);
+            font-size: 14px;
         }
 
         button {
-            background: #287bd1;
-            border: none;
-            border-radius: 7px;
-            padding: 12px 22px;
-            color: white;
-            font-size: 15px;
             cursor: pointer;
+            transition: 0.15s;
         }
 
         button:hover {
-            background: #3994ee;
+            border-color: var(--accent);
+            filter: brightness(1.12);
         }
 
         button:disabled {
-            background: #465365;
+            opacity: 0.5;
             cursor: not-allowed;
         }
 
-        .status {
-            margin-top: 15px;
-            color: #aab8ca;
+        .primary-button {
+            background: #1768bd;
+            border-color: #287fd5;
+        }
+
+        .status-message {
+            margin-top: 13px;
+            color: var(--muted);
+            font-size: 14px;
+            min-height: 18px;
+        }
+
+        .status-message.error {
+            color: var(--red);
+        }
+
+        .status-message.success {
+            color: var(--green);
+        }
+
+        .demo-toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 17px;
+        }
+
+        .demo-toolbar select {
+            min-width: 155px;
+        }
+
+        .demo-count {
+            margin-left: auto;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .demo-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+            gap: 13px;
+        }
+
+        .demo-card {
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #101a2b;
+            min-width: 0;
+        }
+
+        .demo-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .demo-class {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .status-tag {
+            padding: 5px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-tag.correct {
+            color: var(--green);
+            background: rgba(54, 201, 143, 0.12);
+        }
+
+        .status-tag.incorrect {
+            color: var(--red);
+            background: rgba(255, 101, 119, 0.12);
+        }
+
+        .demo-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+            margin-bottom: 14px;
+            font-size: 13px;
+        }
+
+        .demo-details span {
+            display: block;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .demo-details strong {
+            font-weight: 600;
+        }
+
+        .demo-card button {
+            width: 100%;
+        }
+
+        .empty-state {
+            color: var(--muted);
+            padding: 20px 0;
+            text-align: center;
+            grid-column: 1 / -1;
         }
 
         .result-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
+            gap: 13px;
         }
 
-        .metric {
-            background: #111a27;
+        .result-item {
+            padding: 16px;
+            background: var(--panel-light);
+            border: 1px solid var(--border);
             border-radius: 9px;
-            padding: 17px;
+            min-width: 0;
         }
 
-        .metric-label {
-            color: #93a2b7;
-            font-size: 13px;
+        .result-label {
+            color: var(--muted);
+            font-size: 12px;
             margin-bottom: 9px;
         }
 
-        .metric-value {
-            font-size: 23px;
+        .result-value {
+            font-size: 22px;
             font-weight: bold;
-            color: #69b5ff;
             overflow-wrap: anywhere;
         }
 
-        .charts {
+        .result-value.accent {
+            color: var(--accent);
+        }
+
+        .comparison {
+            display: none;
+            margin-top: 15px;
+            padding: 13px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .comparison.correct {
+            display: block;
+            color: var(--green);
+            background: rgba(54, 201, 143, 0.1);
+            border: 1px solid rgba(54, 201, 143, 0.25);
+        }
+
+        .comparison.incorrect {
+            display: block;
+            color: var(--red);
+            background: rgba(255, 101, 119, 0.1);
+            border: 1px solid rgba(255, 101, 119, 0.25);
+        }
+
+        .charts-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 18px;
+            gap: 15px;
+        }
+
+        .chart-box {
+            min-width: 0;
+            padding: 15px;
+            border: 1px solid var(--border);
+            background: #101a2b;
+            border-radius: 10px;
+        }
+
+        .chart-box h3 {
+            font-size: 14px;
+            margin: 0 0 12px;
         }
 
         canvas {
             display: block;
             width: 100%;
-            height: 260px;
-            background: #111a27;
-            border-radius: 8px;
+            height: 220px;
         }
 
-        .legend {
+        .probability-list {
             display: flex;
-            gap: 18px;
-            margin-top: 12px;
-            color: #b7c3d3;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .probability-row {
+            display: grid;
+            grid-template-columns: 75px 1fr 65px;
+            gap: 12px;
+            align-items: center;
             font-size: 13px;
         }
 
-        .dot {
-            display: inline-block;
-            width: 9px;
+        .probability-name {
+            font-weight: bold;
+        }
+
+        .probability-track {
             height: 9px;
-            border-radius: 50%;
-            margin-right: 6px;
-        }
-
-        .probability {
-            margin-bottom: 15px;
-        }
-
-        .probability-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 6px;
-        }
-
-        .bar {
-            height: 9px;
-            background: #303c4d;
+            background: #26344b;
             border-radius: 10px;
             overflow: hidden;
         }
 
-        .bar-fill {
+        .probability-fill {
             height: 100%;
-            background: #3994ee;
+            background: var(--accent);
             border-radius: 10px;
-            width: 0;
         }
 
-        .error {
-            color: #ff7777;
+        .probability-value {
+            color: var(--muted);
+            text-align: right;
+            font-variant-numeric: tabular-nums;
         }
 
         .hidden {
-            display: none;
+            display: none !important;
         }
 
-        @media (max-width: 750px) {
+        footer {
+            color: var(--muted);
+            text-align: center;
+            font-size: 12px;
+            padding: 10px 0 3px;
+        }
+
+        @media (max-width: 760px) {
             body {
                 padding: 15px;
             }
 
             .result-grid,
-            .charts {
+            .charts-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .demo-count {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            header h1 {
+                font-size: 24px;
             }
         }
     </style>
@@ -186,92 +370,154 @@
 <body>
 <div class="container">
 
-    <h1>RF SIGNAL ANALYZER</h1>
+    <header>
+        <h1>RF Signal Analyzer</h1>
+        <p>
+            Интеллектуальная система анализа и классификации цифровых радиосигналов
+        </p>
+    </header>
 
-    <div class="subtitle">
-        Интеллектуальный анализатор цифровых радиосигналов
-    </div>
+
+    <!-- DEMONSTRATION SAMPLES -->
 
     <section class="panel">
-        <h2>Загрузка радиосигнала</h2>
+        <h2>Демонстрационные сигналы</h2>
 
-        <div class="upload">
-            <input type="file" id="fileInput" accept=".json">
-            <button id="analyzeButton" disabled>
-                Анализировать сигнал
+        <p class="muted">
+            Готовые примеры из тестовой выборки RadioML 2016.10A.
+            Можно сравнить распознавание при разных уровнях SNR.
+        </p>
+
+        <div class="demo-toolbar">
+            <select id="snrFilter">
+                <option value="high">High SNR (+18 dB)</option>
+                <option value="low">Low SNR</option>
+            </select>
+
+            <select id="classFilter">
+                <option value="all">Все классы</option>
+                <option value="BPSK">BPSK</option>
+                <option value="QPSK">QPSK</option>
+                <option value="8PSK">8PSK</option>
+                <option value="QAM16">QAM16</option>
+                <option value="QAM64">QAM64</option>
+                <option value="CPFSK">CPFSK</option>
+                <option value="GFSK">GFSK</option>
+                <option value="PAM4">PAM4</option>
+            </select>
+
+            <select id="statusFilter">
+                <option value="all">Все результаты</option>
+                <option value="correct">Распознано верно</option>
+                <option value="incorrect">Распознано неверно</option>
+            </select>
+
+            <span class="demo-count" id="demoCount">Загрузка примеров...</span>
+        </div>
+
+        <div class="demo-list" id="demoList">
+            <div class="empty-state">Загрузка демонстрационных сигналов...</div>
+        </div>
+
+        <div class="status-message" id="demoStatus"></div>
+    </section>
+
+
+    <!-- SIGNAL UPLOAD -->
+
+    <section class="panel">
+        <h2>Загрузка собственного сигнала</h2>
+
+        <p class="muted">
+            Загрузите JSON-файл с IQ-сигналом размером 2 × 128.
+        </p>
+
+        <div class="upload-row">
+            <input
+                type="file"
+                id="fileInput"
+                accept=".json,application/json"
+            >
+
+            <button
+                class="primary-button"
+                id="analyzeButton"
+                disabled
+            >
+                Анализировать
             </button>
         </div>
 
-        <div class="status" id="status">
-            Выберите JSON-файл с IQ-сигналом.
+        <div class="status-message" id="uploadStatus">
+            Выберите JSON-файл или загрузите демонстрационный пример.
         </div>
     </section>
+
+
+    <!-- RESULT -->
 
     <section class="panel hidden" id="resultPanel">
-        <h2>Результат анализа</h2>
+        <h2>Результат классификации</h2>
 
         <div class="result-grid">
-            <div class="metric">
-                <div class="metric-label">Определённая модуляция</div>
-                <div class="metric-value" id="predictedClass">—</div>
+            <div class="result-item">
+                <div class="result-label">Предсказанный класс</div>
+                <div class="result-value accent" id="predictedClass">—</div>
             </div>
 
-            <div class="metric">
-                <div class="metric-label">Оценка Softmax</div>
-                <div class="metric-value" id="confidence">—</div>
+            <div class="result-item">
+                <div class="result-label">Оценка Softmax</div>
+                <div class="result-value" id="confidenceValue">—</div>
             </div>
 
-            <div class="metric">
-                <div class="metric-label">Модель</div>
-                <div class="metric-value" id="modelName">—</div>
+            <div class="result-item">
+                <div class="result-label">Модель</div>
+                <div class="result-value" id="modelName">—</div>
+            </div>
+        </div>
+
+        <div class="comparison" id="comparison"></div>
+    </section>
+
+
+    <!-- CHARTS -->
+
+    <section class="panel hidden" id="chartsPanel">
+        <h2>Визуализация сигнала</h2>
+
+        <div class="charts-grid">
+            <div class="chart-box">
+                <h3>IQ-сигнал (I и Q компоненты)</h3>
+                <canvas id="iqCanvas"></canvas>
+            </div>
+
+            <div class="chart-box">
+                <h3>Амплитудный спектр</h3>
+                <canvas id="spectrumCanvas"></canvas>
             </div>
         </div>
     </section>
 
-    <section class="panel hidden" id="signalPanel">
-        <h2>Временная форма IQ-сигнала</h2>
 
-        <canvas id="signalChart"></canvas>
-
-        <div class="legend">
-            <span>
-                <span class="dot" style="background:#46b3ff"></span>
-                Канал I
-            </span>
-
-            <span>
-                <span class="dot" style="background:#ffad55"></span>
-                Канал Q
-            </span>
-        </div>
-    </section>
-
-    <section class="panel hidden" id="spectrumPanel">
-        <h2>Амплитудный спектр сигнала</h2>
-
-        <canvas id="spectrumChart"></canvas>
-
-        <div class="legend">
-            <span>
-                <span class="dot" style="background:#60d394"></span>
-                Спектральная амплитуда
-            </span>
-        </div>
-    </section>
+    <!-- PROBABILITIES -->
 
     <section class="panel hidden" id="probabilityPanel">
-        <h2>Вероятности классов (Softmax)</h2>
-        <div id="probabilities"></div>
+        <h2>Оценки классов</h2>
+        <div class="probability-list" id="probabilityList"></div>
     </section>
+
+
+    <footer>
+        RF Signal Analyzer · CNN + C++ DSP Core
+    </footer>
 
 </div>
 
-<script>
-    const fileInput = document.getElementById("fileInput");
-    const analyzeButton = document.getElementById("analyzeButton");
-    const statusElement = document.getElementById("status");
 
-    let loadedSignal = null;
+<script>
+    // -----------------------------------------------------
+    // GLOBAL STATE
+    // -----------------------------------------------------
 
     const classNames = [
         "BPSK",
@@ -284,75 +530,403 @@
         "PAM4"
     ];
 
-    // Загрузка и проверка JSON-файла.
-    fileInput.addEventListener("change", async () => {
-        loadedSignal = null;
-        analyzeButton.disabled = true;
+    let loadedSignal = null;
+    let loadedFileName = null;
+    let selectedDemo = null;
+    let demoSamples = {
+        high_snr: [],
+        low_snr: []
+    };
 
-        const file = fileInput.files[0];
 
-        if (!file) return;
+    // -----------------------------------------------------
+    // DOM ELEMENTS
+    // -----------------------------------------------------
+
+    const fileInput = document.getElementById("fileInput");
+    const analyzeButton = document.getElementById("analyzeButton");
+
+    const uploadStatus = document.getElementById("uploadStatus");
+    const demoStatus = document.getElementById("demoStatus");
+
+    const snrFilter = document.getElementById("snrFilter");
+    const classFilter = document.getElementById("classFilter");
+    const statusFilter = document.getElementById("statusFilter");
+
+    const demoList = document.getElementById("demoList");
+    const demoCount = document.getElementById("demoCount");
+
+
+    // -----------------------------------------------------
+    // STATUS HELPERS
+    // -----------------------------------------------------
+
+    function setStatus(element, message, type = "") {
+        element.textContent = message;
+        element.className = "status-message";
+
+        if (type) {
+            element.classList.add(type);
+        }
+    }
+
+
+    function getErrorMessage(error) {
+        return error && error.message
+            ? error.message
+            : String(error);
+    }
+
+
+    // -----------------------------------------------------
+    // SIGNAL VALIDATION
+    // -----------------------------------------------------
+
+    function validateSignal(signal) {
+        if (!Array.isArray(signal) || signal.length !== 2) {
+            throw new Error(
+                "Сигнал должен содержать две компоненты: I и Q."
+            );
+        }
+
+        if (
+            !Array.isArray(signal[0]) ||
+            !Array.isArray(signal[1]) ||
+            signal[0].length !== 128 ||
+            signal[1].length !== 128
+        ) {
+            throw new Error(
+                "Каждая компонента сигнала должна содержать 128 отсчётов."
+            );
+        }
+
+        for (const component of signal) {
+            for (const value of component) {
+                if (
+                    typeof value !== "number" ||
+                    !Number.isFinite(value)
+                ) {
+                    throw new Error(
+                        "Сигнал содержит некорректные числовые значения."
+                    );
+                }
+            }
+        }
+
+        return true;
+    }
+
+
+    // -----------------------------------------------------
+    // FILE UPLOAD
+    // -----------------------------------------------------
+
+    fileInput.addEventListener("change", async (event) => {
+        const file = event.target.files[0];
+
+        if (!file) {
+            return;
+        }
 
         try {
             const text = await file.text();
-            const data = JSON.parse(text);
+            const json = JSON.parse(text);
 
-            if (!data.signal || !Array.isArray(data.signal)) {
-                throw new Error("В JSON отсутствует массив signal.");
-            }
+            const signal = json.signal;
 
-            const signal = data.signal;
-
-            if (
-                signal.length !== 2 ||
-                !Array.isArray(signal[0]) ||
-                !Array.isArray(signal[1]) ||
-                signal[0].length !== 128 ||
-                signal[1].length !== 128
-            ) {
-                throw new Error("Ожидается сигнал размером 2 × 128.");
-            }
-
-            for (const channel of signal) {
-                for (const value of channel) {
-                    if (
-                        typeof value !== "number" ||
-                        !Number.isFinite(value)
-                    ) {
-                        throw new Error(
-                            "Сигнал содержит некорректные данные."
-                        );
-                    }
-                }
-            }
+            validateSignal(signal);
 
             loadedSignal = signal;
+            loadedFileName = file.name;
+            selectedDemo = null;
 
             analyzeButton.disabled = false;
 
-            statusElement.textContent =
-                "Файл загружен. Размер сигнала: 128 IQ-отсчётов.";
+            setStatus(
+                uploadStatus,
+                `Файл ${file.name} успешно загружен. Можно запускать анализ.`,
+                "success"
+            );
 
-            statusElement.className = "status";
+            document.getElementById("resultPanel").classList.add("hidden");
+            document.getElementById("chartsPanel").classList.add("hidden");
+            document.getElementById("probabilityPanel").classList.add("hidden");
 
         } catch (error) {
-            statusElement.textContent = error.message;
-            statusElement.className = "status error";
+            loadedSignal = null;
+            loadedFileName = null;
+            selectedDemo = null;
+
+            analyzeButton.disabled = true;
+
+            setStatus(
+                uploadStatus,
+                `Ошибка загрузки: ${getErrorMessage(error)}`,
+                "error"
+            );
         }
     });
 
+
+    // -----------------------------------------------------
+    // LOAD DEMONSTRATION CATALOG
+    // -----------------------------------------------------
+
+    async function loadDemoCatalog() {
+        try {
+            const response = await fetch("/demo-samples");
+
+            if (!response.ok) {
+                throw new Error(
+                    `Ошибка сервера: HTTP ${response.status}`
+                );
+            }
+
+            const data = await response.json();
+
+            if (data.status !== "success") {
+                throw new Error(
+                    "Не удалось получить каталог демонстрационных сигналов."
+                );
+            }
+
+            demoSamples.high_snr = Array.isArray(data.high_snr)
+                ? data.high_snr
+                : [];
+
+            demoSamples.low_snr = Array.isArray(data.low_snr)
+                ? data.low_snr
+                : [];
+
+            renderDemoSamples();
+
+            setStatus(
+                demoStatus,
+                `Загружено демонстрационных сигналов: ${data.total}.`,
+                "success"
+            );
+
+        } catch (error) {
+            demoList.innerHTML = `
+                <div class="empty-state">
+                    Не удалось загрузить демонстрационные сигналы.
+                </div>
+            `;
+
+            demoCount.textContent = "Каталог недоступен";
+
+            setStatus(
+                demoStatus,
+                getErrorMessage(error),
+                "error"
+            );
+        }
+    }
+
+
+    // -----------------------------------------------------
+    // RENDER DEMONSTRATION SAMPLES
+    // -----------------------------------------------------
+
+    function renderDemoSamples() {
+        const group = snrFilter.value === "high"
+            ? demoSamples.high_snr
+            : demoSamples.low_snr;
+
+        const selectedClass = classFilter.value;
+        const selectedStatus = statusFilter.value;
+
+        const filtered = group.filter(sample => {
+            const classMatches =
+                selectedClass === "all" ||
+                sample.true_class === selectedClass;
+
+            const statusMatches =
+                selectedStatus === "all" ||
+                sample.status === selectedStatus;
+
+            return classMatches && statusMatches;
+        });
+
+        demoCount.textContent =
+            `Показано: ${filtered.length} из ${group.length}`;
+
+        demoList.innerHTML = "";
+
+        if (filtered.length === 0) {
+            demoList.innerHTML = `
+                <div class="empty-state">
+                    По выбранным фильтрам примеры не найдены.
+                </div>
+            `;
+            return;
+        }
+
+        for (const sample of filtered) {
+            const card = document.createElement("div");
+            card.className = "demo-card";
+
+            const isCorrect = sample.status === "correct";
+            const statusText = isCorrect ? "Верно" : "Ошибка";
+
+            const confidence = Number(sample.confidence);
+
+            const confidenceText = Number.isFinite(confidence)
+                ? `${(confidence * 100).toFixed(2)}%`
+                : "—";
+
+            card.innerHTML = `
+                <div class="demo-card-top">
+                    <div class="demo-class"></div>
+                    <span class="status-tag ${isCorrect ? "correct" : "incorrect"}">
+                        ${statusText}
+                    </span>
+                </div>
+
+                <div class="demo-details">
+                    <div>
+                        <span>Истинный класс</span>
+                        <strong class="true-class"></strong>
+                    </div>
+
+                    <div>
+                        <span>Предсказание</span>
+                        <strong class="predicted-class"></strong>
+                    </div>
+
+                    <div>
+                        <span>SNR</span>
+                        <strong class="snr-value"></strong>
+                    </div>
+
+                    <div>
+                        <span>Оценка Softmax</span>
+                        <strong class="confidence-value"></strong>
+                    </div>
+                </div>
+
+                <button type="button">Загрузить пример</button>
+            `;
+
+            card.querySelector(".demo-class").textContent =
+                sample.true_class || "Неизвестный класс";
+
+            card.querySelector(".true-class").textContent =
+                sample.true_class || "—";
+
+            card.querySelector(".predicted-class").textContent =
+                sample.predicted_class || "—";
+
+            card.querySelector(".snr-value").textContent =
+                `${sample.snr_db} dB`;
+
+            card.querySelector(".confidence-value").textContent =
+                confidenceText;
+
+            card.querySelector("button").addEventListener("click", () => {
+                loadDemoSample(sample);
+            });
+
+            demoList.appendChild(card);
+        }
+    }
+
+
+    // -----------------------------------------------------
+    // LOAD ONE DEMONSTRATION SIGNAL
+    // -----------------------------------------------------
+
+    async function loadDemoSample(sample) {
+        try {
+            setStatus(
+                demoStatus,
+                `Загрузка ${sample.file}...`
+            );
+
+            const response = await fetch(
+                `/demo-samples/${encodeURIComponent(sample.file)}`
+            );
+
+            if (!response.ok) {
+                throw new Error(
+                    `Не удалось загрузить файл: HTTP ${response.status}`
+                );
+            }
+
+            const json = await response.json();
+
+            validateSignal(json.signal);
+
+            loadedSignal = json.signal;
+            loadedFileName = sample.file;
+            selectedDemo = sample;
+
+            fileInput.value = "";
+            analyzeButton.disabled = false;
+
+            document.getElementById("resultPanel").classList.add("hidden");
+            document.getElementById("chartsPanel").classList.add("hidden");
+            document.getElementById("probabilityPanel").classList.add("hidden");
+
+            setStatus(
+                uploadStatus,
+                `Демонстрационный сигнал ${sample.file} загружен. Нажмите «Анализировать».`,
+                "success"
+            );
+
+            setStatus(
+                demoStatus,
+                `Загружен ${sample.true_class}, SNR ${sample.snr_db} dB. Ожидаемое распознавание: ${sample.predicted_class}.`,
+                "success"
+            );
+
+            document.getElementById("resultPanel").scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+
+        } catch (error) {
+            setStatus(
+                demoStatus,
+                `Ошибка загрузки примера: ${getErrorMessage(error)}`,
+                "error"
+            );
+        }
+    }
+
+
+    // -----------------------------------------------------
+    // FILTER EVENTS
+    // -----------------------------------------------------
+
+    snrFilter.addEventListener("change", renderDemoSamples);
+    classFilter.addEventListener("change", renderDemoSamples);
+    statusFilter.addEventListener("change", renderDemoSamples);
+
+
+    // -----------------------------------------------------
+    // SIGNAL ANALYSIS
+    // -----------------------------------------------------
+
     analyzeButton.addEventListener("click", analyzeSignal);
 
-    // Отправка сигнала в API и получение результата.
     async function analyzeSignal() {
-        if (!loadedSignal) return;
+        if (!loadedSignal) {
+            setStatus(
+                uploadStatus,
+                "Сначала загрузите сигнал.",
+                "error"
+            );
+            return;
+        }
 
         analyzeButton.disabled = true;
+        analyzeButton.textContent = "Анализ...";
 
-        statusElement.textContent =
-            "Выполняется анализ сигнала...";
-
-        statusElement.className = "status";
+        setStatus(
+            uploadStatus,
+            `Выполняется анализ ${loadedFileName || "сигнала"}...`
+        );
 
         try {
             const response = await fetch("/predict", {
@@ -368,306 +942,329 @@
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.detail || "Ошибка API.");
-            }
-
-            // API возвращает результат непосредственно в корне JSON.
-            if (
-                !data.predicted_class ||
-                !data.probabilities
-            ) {
                 throw new Error(
-                    "Некорректный формат ответа API."
+                    data.detail || `Ошибка сервера: HTTP ${response.status}`
                 );
             }
 
-            // Передаём непосредственно ответ API.
             displayResult(data);
 
-            // Построение графиков.
-            drawSignal(loadedSignal);
-            drawSpectrum(loadedSignal);
+            drawIQChart(loadedSignal);
+            drawSpectrumChart(loadedSignal);
 
-            statusElement.textContent =
-                "Анализ успешно завершён.";
+            setStatus(
+                uploadStatus,
+                `Анализ ${loadedFileName || "сигнала"} завершён.`,
+                "success"
+            );
 
         } catch (error) {
-            statusElement.textContent =
-                "Ошибка: " + error.message;
-
-            statusElement.className = "status error";
+            setStatus(
+                uploadStatus,
+                `Ошибка анализа: ${getErrorMessage(error)}`,
+                "error"
+            );
 
         } finally {
-            analyzeButton.disabled = false;
+            analyzeButton.disabled = !loadedSignal;
+            analyzeButton.textContent = "Анализировать";
         }
     }
 
-    // Отображение результата классификации.
-    function displayResult(result) {
-        document.getElementById("resultPanel")
-            .classList.remove("hidden");
 
-        document.getElementById("probabilityPanel")
-            .classList.remove("hidden");
+    // -----------------------------------------------------
+    // DISPLAY CLASSIFICATION RESULT
+    // -----------------------------------------------------
+
+    function displayResult(data) {
+        const predictedClass = data.predicted_class;
+        const confidence = Number(data.confidence);
+        const model = data.model || "best_model_v2.pt";
 
         document.getElementById("predictedClass").textContent =
-            result.predicted_class;
+            predictedClass || "Не определён";
 
-        document.getElementById("confidence").textContent =
-            (result.confidence * 100).toFixed(2) + "%";
+        document.getElementById("confidenceValue").textContent =
+            Number.isFinite(confidence)
+                ? `${(confidence * 100).toFixed(2)}%`
+                : "—";
 
-        document.getElementById("modelName").textContent =
-            result.model || "best_model_v2.pt";
+        document.getElementById("modelName").textContent = model;
 
-        const probabilities = result.probabilities;
+        const resultPanel = document.getElementById("resultPanel");
+        const chartsPanel = document.getElementById("chartsPanel");
+        const probabilityPanel = document.getElementById("probabilityPanel");
 
-        const container =
-            document.getElementById("probabilities");
+        resultPanel.classList.remove("hidden");
+        chartsPanel.classList.remove("hidden");
 
+        renderProbabilities(data.probabilities || {});
+
+        probabilityPanel.classList.remove("hidden");
+
+        const comparison = document.getElementById("comparison");
+
+        comparison.className = "comparison";
+        comparison.textContent = "";
+
+        if (selectedDemo) {
+            const correct =
+                predictedClass === selectedDemo.true_class;
+
+            comparison.classList.add(
+                correct ? "correct" : "incorrect"
+            );
+
+            comparison.textContent = correct
+                ? `Верное распознавание: истинный класс ${selectedDemo.true_class}, предсказан ${predictedClass}. SNR: ${selectedDemo.snr_db} dB.`
+                : `Ошибка распознавания: истинный класс ${selectedDemo.true_class}, предсказан ${predictedClass}. SNR: ${selectedDemo.snr_db} dB.`;
+        }
+
+        resultPanel.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+
+    // -----------------------------------------------------
+    // PROBABILITIES
+    // -----------------------------------------------------
+
+    function renderProbabilities(probabilities) {
+        const container = document.getElementById("probabilityList");
         container.innerHTML = "";
 
-        const entries = classNames.map(name => ({
-            name,
-            value: Number(probabilities[name] || 0)
-        }));
+        const entries = Object.entries(probabilities)
+            .sort((a, b) => Number(b[1]) - Number(a[1]));
 
-        entries.sort((a, b) => b.value - a.value);
+        for (const [name, rawValue] of entries) {
+            const value = Number(rawValue);
 
-        for (const item of entries) {
-            const percentage = item.value * 100;
+            if (!Number.isFinite(value)) {
+                continue;
+            }
 
-            const element = document.createElement("div");
-            element.className = "probability";
+            const percent = Math.max(
+                0,
+                Math.min(100, value * 100)
+            );
 
-            const header = document.createElement("div");
-            header.className = "probability-header";
+            const row = document.createElement("div");
+            row.className = "probability-row";
 
-            const name = document.createElement("strong");
-            name.textContent = item.name;
+            row.innerHTML = `
+                <div class="probability-name"></div>
+                <div class="probability-track">
+                    <div class="probability-fill"></div>
+                </div>
+                <div class="probability-value"></div>
+            `;
 
-            const value = document.createElement("span");
-            value.textContent = percentage.toFixed(2) + "%";
+            row.querySelector(".probability-name").textContent = name;
+            row.querySelector(".probability-fill").style.width =
+                `${percent}%`;
 
-            header.append(name, value);
+            row.querySelector(".probability-value").textContent =
+                `${percent.toFixed(2)}%`;
 
-            const bar = document.createElement("div");
-            bar.className = "bar";
-
-            const fill = document.createElement("div");
-            fill.className = "bar-fill";
-
-            fill.style.width =
-                Math.max(0, Math.min(100, percentage)) + "%";
-
-            bar.appendChild(fill);
-
-            element.append(header, bar);
-            container.appendChild(element);
+            container.appendChild(row);
         }
     }
 
-    // Подготовка Canvas для построения графиков.
+
+    // -----------------------------------------------------
+    // CANVAS HELPERS
+    // -----------------------------------------------------
+
     function prepareCanvas(canvas) {
         const rect = canvas.getBoundingClientRect();
-        const ratio = window.devicePixelRatio || 1;
+        const dpr = window.devicePixelRatio || 1;
 
-        canvas.width = rect.width * ratio;
-        canvas.height = rect.height * ratio;
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
 
-        const ctx = canvas.getContext("2d");
-
-        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        const context = canvas.getContext("2d");
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         return {
-            ctx,
+            context,
             width: rect.width,
             height: rect.height
         };
     }
 
-    // Построение временной формы IQ-сигнала.
-    function drawSignal(signal) {
-        document.getElementById("signalPanel")
-            .classList.remove("hidden");
 
-        const canvas =
-            document.getElementById("signalChart");
+    function drawGrid(context, width, height, padding) {
+        context.strokeStyle = "#263650";
+        context.lineWidth = 1;
 
-        const {ctx, width, height} =
-            prepareCanvas(canvas);
+        for (let i = 0; i <= 4; i++) {
+            const y = padding + (height - 2 * padding) * i / 4;
 
-        drawGrid(ctx, width, height);
-
-        const margin = 35;
-        const center = height / 2;
-        const scale = height * 0.38;
-
-        drawLine(
-            ctx,
-            signal[0],
-            width,
-            center,
-            scale,
-            "#46b3ff",
-            margin
-        );
-
-        drawLine(
-            ctx,
-            signal[1],
-            width,
-            center,
-            scale,
-            "#ffad55",
-            margin
-        );
-
-        drawAxisLabels(
-            ctx,
-            width,
-            height,
-            "IQ-отсчёты",
-            "Амплитуда"
-        );
-    }
-
-    function drawLine(
-        ctx,
-        values,
-        width,
-        center,
-        scale,
-        color,
-        margin
-    ) {
-        ctx.beginPath();
-
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2;
-
-        for (let i = 0; i < values.length; i++) {
-            const x = margin +
-                i / (values.length - 1) *
-                (width - 2 * margin);
-
-            const y = center - values[i] * scale;
-
-            if (i === 0) {
-                ctx.moveTo(x, y);
-            } else {
-                ctx.lineTo(x, y);
-            }
+            context.beginPath();
+            context.moveTo(padding, y);
+            context.lineTo(width - padding, y);
+            context.stroke();
         }
 
-        ctx.stroke();
+        for (let i = 0; i <= 4; i++) {
+            const x = padding + (width - 2 * padding) * i / 4;
+
+            context.beginPath();
+            context.moveTo(x, padding);
+            context.lineTo(x, height - padding);
+            context.stroke();
+        }
     }
 
-    // Расчёт и построение амплитудного спектра.
-    function drawSpectrum(signal) {
-        document.getElementById("spectrumPanel")
-            .classList.remove("hidden");
 
-        const canvas =
-            document.getElementById("spectrumChart");
+    // -----------------------------------------------------
+    // IQ WAVEFORM
+    // -----------------------------------------------------
 
-        const {ctx, width, height} =
-            prepareCanvas(canvas);
+    function drawIQChart(signal) {
+        const canvas = document.getElementById("iqCanvas");
+        const { context, width, height } = prepareCanvas(canvas);
 
-        drawGrid(ctx, width, height);
+        const padding = 28;
 
-        const N = signal[0].length;
+        context.clearRect(0, 0, width, height);
+        drawGrid(context, width, height, padding);
+
+        const plotWidth = width - 2 * padding;
+        const plotHeight = height - 2 * padding;
+
+        const maxValue = Math.max(
+            1e-9,
+            ...signal[0].map(Math.abs),
+            ...signal[1].map(Math.abs)
+        );
+
+        function drawLine(values, color) {
+            context.beginPath();
+            context.strokeStyle = color;
+            context.lineWidth = 1.8;
+
+            values.forEach((value, index) => {
+                const x = padding + index / (values.length - 1) * plotWidth;
+                const y = height / 2 -
+                    (value / maxValue) * (plotHeight / 2) * 0.9;
+
+                if (index === 0) {
+                    context.moveTo(x, y);
+                } else {
+                    context.lineTo(x, y);
+                }
+            });
+
+            context.stroke();
+        }
+
+        drawLine(signal[0], "#55a6ff");
+        drawLine(signal[1], "#36c98f");
+
+        context.font = "11px Arial";
+        context.fillStyle = "#91a0b8";
+
+        context.fillText("I", padding, 14);
+        context.fillStyle = "#36c98f";
+        context.fillText("Q", padding + 15, 14);
+    }
+
+
+    // -----------------------------------------------------
+    // AMPLITUDE SPECTRUM
+    // -----------------------------------------------------
+
+    function drawSpectrumChart(signal) {
+        const canvas = document.getElementById("spectrumCanvas");
+        const { context, width, height } = prepareCanvas(canvas);
+
+        const padding = 28;
+
+        context.clearRect(0, 0, width, height);
+        drawGrid(context, width, height, padding);
+
+        const n = signal[0].length;
         const spectrum = [];
 
-        for (let k = 0; k < N; k++) {
+        // Прямое вычисление DFT для комплексного IQ-сигнала.
+        for (let k = 0; k < n; k++) {
             let real = 0;
-            let imag = 0;
+            let imaginary = 0;
 
-            for (let n = 0; n < N; n++) {
-                const angle = 2 * Math.PI * k * n / N;
+            for (let t = 0; t < n; t++) {
+                const angle = 2 * Math.PI * k * t / n;
 
-                real +=
-                    signal[0][n] * Math.cos(angle) +
-                    signal[1][n] * Math.sin(angle);
+                const iValue = signal[0][t];
+                const qValue = signal[1][t];
 
-                imag +=
-                    signal[1][n] * Math.cos(angle) -
-                    signal[0][n] * Math.sin(angle);
+                real += iValue * Math.cos(angle) +
+                        qValue * Math.sin(angle);
+
+                imaginary += qValue * Math.cos(angle) -
+                             iValue * Math.sin(angle);
             }
 
-            spectrum.push(
-                Math.sqrt(real * real + imag * imag) / N
-            );
+            const magnitude = Math.sqrt(
+                real * real + imaginary * imaginary
+            ) / n;
+
+            spectrum.push(magnitude);
         }
 
-        const shifted = spectrum.slice(N / 2).concat(
-            spectrum.slice(0, N / 2)
+        // Центрирование спектра.
+        const shifted = spectrum.slice(n / 2).concat(
+            spectrum.slice(0, n / 2)
         );
 
-        const maxValue = Math.max(...shifted, 0.000001);
+        const maxValue = Math.max(...shifted, 1e-9);
 
-        const margin = 35;
-        const chartHeight = height - 45;
+        const plotWidth = width - 2 * padding;
+        const plotHeight = height - 2 * padding;
 
-        ctx.beginPath();
-        ctx.strokeStyle = "#60d394";
-        ctx.lineWidth = 2;
+        context.beginPath();
+        context.strokeStyle = "#55a6ff";
+        context.lineWidth = 1.8;
 
-        shifted.forEach((value, i) => {
-            const x = margin +
-                i / (N - 1) *
-                (width - 2 * margin);
+        shifted.forEach((value, index) => {
+            const x = padding + index / (n - 1) * plotWidth;
+            const y = height - padding -
+                (value / maxValue) * plotHeight * 0.92;
 
-            const y = chartHeight -
-                (value / maxValue) * (height * 0.72);
-
-            if (i === 0) {
-                ctx.moveTo(x, y);
+            if (index === 0) {
+                context.moveTo(x, y);
             } else {
-                ctx.lineTo(x, y);
+                context.lineTo(x, y);
             }
         });
 
-        ctx.stroke();
-
-        drawAxisLabels(
-            ctx,
-            width,
-            height,
-            "Частотные отсчёты",
-            "Амплитуда"
-        );
+        context.stroke();
     }
 
-    // Вспомогательные функции оформления графиков.
-    function drawGrid(ctx, width, height) {
-        ctx.clearRect(0, 0, width, height);
 
-        ctx.strokeStyle = "#2c394b";
-        ctx.lineWidth = 1;
+    // -----------------------------------------------------
+    // WINDOW RESIZE
+    // -----------------------------------------------------
 
-        for (let i = 1; i < 5; i++) {
-            const y = height * i / 5;
-
-            ctx.beginPath();
-            ctx.moveTo(30, y);
-            ctx.lineTo(width - 15, y);
-            ctx.stroke();
+    window.addEventListener("resize", () => {
+        if (!loadedSignal) {
+            return;
         }
-    }
 
-    function drawAxisLabels(
-        ctx,
-        width,
-        height,
-        xLabel,
-        yLabel
-    ) {
-        ctx.fillStyle = "#aab8ca";
-        ctx.font = "11px Arial";
+        if (!document.getElementById("chartsPanel").classList.contains("hidden")) {
+            drawIQChart(loadedSignal);
+            drawSpectrumChart(loadedSignal);
+        }
+    });
 
-        ctx.fillText(yLabel, 8, 15);
-        ctx.fillText(xLabel, width - 105, height - 8);
-    }
+
+    // -----------------------------------------------------
+    // INITIALIZATION
+    // -----------------------------------------------------
+
+    loadDemoCatalog();
 
 </script>
 
