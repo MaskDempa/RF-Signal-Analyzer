@@ -1,0 +1,116 @@
+{
+    "model": "best_model_v2.pt",
+    "dataset": "RadioML 2016.10A",
+    "source_split": "test",
+    "selection": "Highest-confidence correct and incorrect predictions",
+    "samples": [
+        {
+            "file": "BPSK_-10dB_correct.json",
+            "true_class": "BPSK",
+            "predicted_class": "BPSK",
+            "confidence": 0.482627,
+            "snr_db": -10,
+            "test_index": 21836,
+            "status": "correct"
+        },
+        {
+            "file": "BPSK_-10dB_incorrect.json",
+            "true_class": "BPSK",
+            "predicted_class": "GFSK",
+            "confidence": 0.727548,
+            "snr_db": -10,
+            "test_index": 21198,
+            "status": "incorrect"
+        },
+        {
+            "file": "QPSK_-10dB_correct.json",
+            "true_class": "QPSK",
+            "predicted_class": "QPSK",
+            "confidence": 0.388889,
+            "snr_db": -10,
+            "test_index": 18916,
+            "status": "correct"
+        },
+        {
+            "file": "QPSK_-10dB_incorrect.json",
+            "true_class": "QPSK",
+            "predicted_class": "GFSK",
+            "confidence": 0.847705,
+            "snr_db": -10,
+            "test_index": 19576,
+            "status": "incorrect"
+        },
+        {
+            "file": "QAM16_0dB_correct.json",
+            "true_class": "QAM16",
+            "predicted_class": "QAM16",
+            "confidence": 0.624766,
+            "snr_db": 0,
+            "test_index": 3013,
+            "status": "correct"
+        },
+        {
+            "file": "QAM16_0dB_incorrect.json",
+            "true_class": "QAM16",
+            "predicted_class": "8PSK",
+            "confidence": 0.988795,
+            "snr_db": 0,
+            "test_index": 933,
+            "status": "incorrect"
+        },
+        {
+            "file": "QAM64_0dB_correct.json",
+            "true_class": "QAM64",
+            "predicted_class": "QAM64",
+            "confidence": 0.710394,
+            "snr_db": 0,
+            "test_index": 22445,
+            "status": "correct"
+        },
+        {
+            "file": "QAM64_0dB_incorrect.json",
+            "true_class": "QAM64",
+            "predicted_class": "QAM16",
+            "confidence": 0.604786,
+            "snr_db": 0,
+            "test_index": 12173,
+            "status": "incorrect"
+        },
+        {
+            "file": "GFSK_-8dB_correct.json",
+            "true_class": "GFSK",
+            "predicted_class": "GFSK",
+            "confidence": 0.992728,
+            "snr_db": -8,
+            "test_index": 17272,
+            "status": "correct"
+        },
+        {
+            "file": "GFSK_-8dB_incorrect.json",
+            "true_class": "GFSK",
+            "predicted_class": "CPFSK",
+            "confidence": 0.636089,
+            "snr_db": -8,
+            "test_index": 4326,
+            "status": "incorrect"
+        },
+        {
+            "file": "PAM4_-8dB_correct.json",
+            "true_class": "PAM4",
+            "predicted_class": "PAM4",
+            "confidence": 0.997338,
+            "snr_db": -8,
+            "test_index": 16994,
+            "status": "correct"
+        },
+        {
+            "file": "PAM4_-8dB_incorrect.json",
+            "true_class": "PAM4",
+            "predicted_class": "BPSK",
+            "confidence": 0.963694,
+            "snr_db": -8,
+            "test_index": 19641,
+            "status": "incorrect"
+        }
+    ]
+}
