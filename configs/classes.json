@@ -1,0 +1,47 @@
+
+{
+    "dataset": "RadioML 2016.10A",
+    "num_classes": 8,
+    "classes": [
+        {
+            "id": 0,
+            "name": "BPSK",
+            "description": "Binary Phase Shift Keying"
+        },
+        {
+            "id": 1,
+            "name": "QPSK",
+            "description": "Quadrature Phase Shift Keying"
+        },
+        {
+            "id": 2,
+            "name": "8PSK",
+            "description": "8-Phase Shift Keying"
+        },
+        {
+            "id": 3,
+            "name": "QAM16",
+            "description": "16-Quadrature Amplitude Modulation"
+        },
+        {
+            "id": 4,
+            "name": "QAM64",
+            "description": "64-Quadrature Amplitude Modulation"
+        },
+        {
+            "id": 5,
+            "name": "CPFSK",
+            "description": "Continuous Phase Frequency Shift Keying"
+        },
+        {
+            "id": 6,
+            "name": "GFSK",
+            "description": "Gaussian Frequency Shift Keying"
+        },
+        {
+            "id": 7,
+            "name": "PAM4",
+            "description": "4-Level Pulse Amplitude Modulation"
+        }
+    ]
+}
